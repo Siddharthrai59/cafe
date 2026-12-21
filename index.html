@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Brew &amp; Bite Café</title>
+<meta name="claude:search" content="Café website for customers. A normal landing page with hero banner, favourite items, full menu with search and categories, a slide-in cart, dine-in or takeaway ordering, bill ticket and live order status. Warm coffee-brown look. Similar to a restaurant or coffee shop ordering site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fbf6f0;--card:#fff;--tx:#2b1d14;--mu:#7a6a5e;--ac:#8b4a2b;--on:#fff;--ac2:#f3e6d7;--bd:#e8dccd;--ok:#2e7d32;--bad:#c62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--card:#261d17;--tx:#f3e9df;--mu:#b5a395;--ac:#e0935f;--on:#1a1410;--ac2:#3a2b21;--bd:#46372b;--ok:#66bb6a;--bad:#ef5350}}
+:root[data-theme="dark"]{--bg:#1a1410;--card:#261d17;--tx:#f3e9df;--mu:#b5a395;--ac:#e0935f;--on:#1a1410;--ac2:#3a2b21;--bd:#46372b;--ok:#66bb6a;--bad:#ef5350}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
+.brand{font-weight:800;font-size:20px;color:var(--ac);cursor:pointer}
+nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+button,select,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 14px}
+button{cursor:pointer}
+button.l{border:0;background:none;font-weight:600}
+button.p,button.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+button.big{font-size:18px;padding:14px 28px;border-radius:99px}
+.hero{background:linear-gradient(135deg,#3b2316,#8b4a2b 60%,#c9824f);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;padding:56px 20px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:0 0 12px}
+.hero p{margin:0 0 20px;max-width:420px;opacity:.9}
+.hero .p{background:#fff;color:#3b2316;border-color:#fff}
+.art{font-size:84px;letter-spacing:6px;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+section{max-width:1020px;margin:0 auto;padding:28px 20px}
+h2{margin:0 0 14px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.em{font-size:56px;text-align:center;border-radius:12px;padding:14px;margin-bottom:8px}
+.mu{color:var(--mu);font-size:14px}
+.dot{width:12px;height:12px;border-radius:3px;border:2px solid var(--ok)}.dot.nv{border-color:var(--bad)}
+.pr{font-size:18px}
+.st{display:flex;align-items:center;gap:10px}.st button{width:36px;height:36px;padding:0;font-size:20px;background:var(--ac);color:var(--on);border-color:var(--ac)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;text-align:center}
+.how div{background:var(--ac2);border-radius:16px;padding:20px}.how span{font-size:36px;display:block}
+footer{text-align:center;padding:28px;color:var(--mu);border-top:1px solid var(--bd)}
+.bk{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;justify-content:flex-end}
+.dr{background:var(--bg);width:min(430px,100%);height:100%;overflow:auto;padding:18px}
+.ov{justify-content:center;align-items:center;padding:16px}
+.tk{background:var(--card);border:2px dashed var(--ac);border-radius:16px;padding:20px;width:100%;max-width:360px;max-height:92vh;overflow:auto}
+.tk .r{display:flex;justify-content:space-between}
+.sg{display:flex;gap:8px}.sg button{flex:1}
+.steps{display:flex;gap:4px;margin:10px 0}
+.steps span{flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:8px;background:var(--ac2);color:var(--mu)}
+.steps span.a{background:var(--ac);color:var(--on)}
+.stars button{border:0;background:none;font-size:28px;padding:0 2px;color:#e0a000}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--on);padding:10px 20px;border-radius:99px;z-index:40}
+</style></head>
+<body>
+<header id="hd"></header>
+<div id="app"></div>
+<div id="dr"></div><div id="md"></div>
+<script>
+const K="cafe_c1",ST=["Order received","Being prepared","Ready","Served"],MSG=["We got your order 👍","Our chefs are making it 👩‍🍳","Your order is ready! 🎉","Enjoy your meal 😋"];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),R=n=>"₹"+n;
+const CG={Coffee:"#f0d5b8,#d4a373",Tea:"#dcebc9,#a9c98c",Snacks:"#fde1b0,#f4b860",Dessert:"#fbd3dc,#f2a0b5",Drinks:"#cfe8f5,#8ec5e6"};
+const MENU=[["Cappuccino",120,"Coffee",1,"☕","Creamy espresso with steamed milk"],["Cold Coffee",140,"Coffee",1,"🥤","Chilled and blended with ice cream"],["Espresso",90,"Coffee",1,"☕","Strong single shot"],["Masala Chai",50,"Tea",1,"🍵","Hot Indian spiced tea"],["Green Tea",70,"Tea",1,"🍵","Light and fresh"],["Veg Sandwich",110,"Snacks",1,"🥪","Grilled with cheese and veggies"],["Paneer Wrap",150,"Snacks",1,"🌯","Spicy paneer in a soft wrap"],["Chicken Burger",180,"Snacks",0,"🍔","Crispy chicken patty"],["French Fries",90,"Snacks",1,"🍟","Salted and crunchy"],["Chocolate Brownie",130,"Dessert",1,"🍫","Warm with chocolate sauce"],["Cheesecake",160,"Dessert",1,"🍰","Classic baked slice"],["Mango Smoothie",120,"Drinks",1,"🥭","Fresh mango and yogurt"],["Lemon Iced Tea",100,"Drinks",1,"🍹","Cool and tangy"]].map((a,i)=>({id:i+1,n:a[0],p:a[1],c:a[2],v:!!a[3],e:a[4],d:a[5],g:"linear-gradient(135deg,"+CG[a[2]]+")"}));
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.orders)S={user:null,orders:[],seq:1001};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let view="home",cat="All",q="",veg=false,cart={},cartOpen=false,ctype="Dine-in",table="1",code="",pay="Cash",modal=null;
+const COUP={CAFE10:10};
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const lines=()=>Object.keys(cart).map(id=>{const m=MENU.find(x=>x.id==id);return{id:m.id,n:m.n,e:m.e,p:m.p,q:cart[id]}});
+function calc(l,c){const sub=l.reduce((t,i)=>t+i.p*i.q,0),disc=Math.round(sub*(COUP[c]||0)/100),gst=Math.round((sub-disc)*.05);return{sub,disc,gst,total:sub-disc+gst}}
+const stat=o=>{const s=(Date.now()-o.ts)/1e3;return s<20?0:s<60?1:s<120?2:3};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function nav(){$("#hd").innerHTML=`<span class="brand" onclick="show('home')">☕ Brew &amp; Bite</span><nav><button class="l" onclick="toMenu()">Menu</button><button class="l" onclick="show('orders')">My Orders</button>${S.user?`<button class="l" onclick="S.user=null;save();render()">Hi ${esc(S.user)} · Logout</button>`:'<button onclick="S.user=\'Guest\';save();render()">Login</button>'}<button class="p" onclick="cartOpen=true;drawer()">🛒 Cart (${cnt()})</button></nav>`}
+function show(v){view=v;render();window.scrollTo(0,0)}
+function toMenu(){if(view!="home"){view="home";render()}$("#menu").scrollIntoView()}
+function card(m){const n=cart[m.id];return`<div class="card"><div class="em" style="background:${m.g}">${m.e}</div><div class="row sp"><b>${m.n}</b><span class="dot ${m.v?"":"nv"}"></span></div><div class="mu" style="min-height:42px">${m.d}</div><div class="row sp" style="margin-top:8px"><b class="pr">${R(m.p)}</b>${n?`<span class="st"><button onclick="qty(${m.id},-1)">−</button><b>${n}</b><button onclick="qty(${m.id},1)">+</button></span>`:`<button class="p" onclick="qty(${m.id},1)">Add</button>`}</div></div>`}
+const grid=()=>{const l=MENU.filter(m=>(cat=="All"||m.c==cat)&&(!veg||m.v)&&m.n.toLowerCase().includes(q.toLowerCase()));return l.length?l.map(card).join(""):'<p class="mu">No items found. Try another word.</p>'};
+const pop=()=>[1,6,10,12].map(i=>card(MENU[i-1])).join("");
+function chips(){return["All",...new Set(MENU.map(m=>m.c))].map(c=>`<button class="${cat==c?"on":""}" onclick="cat='${c}';$('#chips').innerHTML=chips();$('#grid').innerHTML=grid()">${c}</button>`).join("")+`<button class="${veg?"on":""}" onclick="veg=!veg;$('#chips').innerHTML=chips();$('#grid').innerHTML=grid()">🟢 Veg only</button>`}
+function home(){return`<div class="hero"><div><h1>Fresh coffee,<br>ready when you are.</h1><p>Pick what you like, place your order, and we bring it to your table.</p><button class="p big" onclick="toMenu()">Order Now</button></div><div class="art">☕🥐🍰</div></div>
+<section><h2>⭐ Customer favourites</h2><div class="grid" id="pop">${pop()}</div></section>
+<section id="menu"><h2>Our Menu</h2><div class="row" style="margin-bottom:12px"><input placeholder="🔍 Search for food or drinks" style="flex:1;min-width:200px" value="${esc(q)}" oninput="q=this.value;$('#grid').innerHTML=grid()"></div><div class="row" id="chips" style="margin-bottom:14px">${chips()}</div><div class="grid" id="grid">${grid()}</div></section>
+<section><h2>How it works</h2><div class="how"><div><span>👆</span><b>1. Choose</b><p class="mu">Tap Add on what you like</p></div><div><span>🧾</span><b>2. Order</b><p class="mu">Open the cart and place your order</p></div><div><span>😋</span><b>3. Enjoy</b><p class="mu">Show your ticket and enjoy</p></div></div></section>
+<footer>☕ Brew &amp; Bite Café · Open every day 8 AM – 11 PM<br>Made with love for coffee lovers</footer>`}
+function steps(i){return'<div class="steps">'+ST.map((x,k)=>`<span class="${k<=i?"a":""}">${x}</span>`).join("")+"</div>"}
+function orders(){const l=[...S.orders].reverse();return`<section><h2>My Orders</h2>${l.length?l.map(o=>{const i=stat(o);return`<div class="card" style="margin-bottom:14px"><div class="row sp"><b>${o.id} · ${R(o.total)}</b><span class="mu">${new Date(o.ts).toLocaleString()}</span></div><div class="mu">${o.items.map(x=>esc(x.n)+" × "+x.q).join(", ")}</div><p style="font-size:18px;margin:10px 0 0"><b>${MSG[i]}</b></p>${steps(i)}<div class="row sp"><button onclick="modal='${o.id}';tk()">View ticket</button>${i==3?(o.rating?`<span>You rated ${"★".repeat(o.rating)}</span>`:`<span class="stars">Rate: ${[1,2,3,4,5].map(n=>`<button onclick="rate('${o.id}',${n})">☆</button>`).join("")}</span>`):""}</div></div>`}).join(""):'<div class="card" style="text-align:center;padding:32px"><div style="font-size:48px">🧾</div><p>You have no orders yet.</p><button class="p big" onclick="show(\'home\');toMenu()">Order Now</button></div>'}</section>`}
+function rate(id,n){S.orders.find(o=>o.id==id).rating=n;save();toast("Thank you!");render()}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];upd()}
+function upd(){nav();if($("#pop"))$("#pop").innerHTML=pop();if($("#grid"))$("#grid").innerHTML=grid();drawer()}
+function drawer(){if(!cartOpen){$("#dr").innerHTML="";return}const l=lines(),t=calc(l,code);
+ $("#dr").innerHTML=`<div class="bk" onclick="cartOpen=false;drawer()"><div class="dr" onclick="event.stopPropagation()"><div class="row sp"><h2 style="margin:0">🛒 Your Cart</h2><button onclick="cartOpen=false;drawer()">✕</button></div>${l.length?`<div style="margin:14px 0">${l.map(i=>`<div class="row sp card" style="margin-bottom:8px"><span>${i.e} <b>${esc(i.n)}</b><br><span class="mu">${R(i.p*i.q)}</span></span><span class="st"><button onclick="qty(${i.id},-1)">−</button><b>${i.q}</b><button onclick="qty(${i.id},1)">+</button></span></div>`).join("")}</div>
+<b>How will you eat?</b><div class="sg" style="margin:6px 0 10px"><button class="${ctype=="Dine-in"?"on":""}" onclick="ctype='Dine-in';drawer()">🍽️ Dine-in</button><button class="${ctype=="Takeaway"?"on":""}" onclick="ctype='Takeaway';drawer()">🛍️ Takeaway</button></div>
+${ctype=="Dine-in"?`<select style="width:100%;margin-bottom:10px" onchange="table=this.value">${[...Array(10)].map((_,i)=>`<option value="${i+1}" ${table==i+1?"selected":""}>Table ${i+1}</option>`).join("")}</select>`:""}
+<b>How will you pay?</b><div class="sg" style="margin:6px 0 10px"><button class="${pay=="Cash"?"on":""}" onclick="pay='Cash';drawer()">💵 Cash</button><button class="${pay=="UPI"?"on":""}" onclick="pay='UPI';drawer()">📱 UPI</button></div>
+${pay=="UPI"?'<p class="mu">Scan the QR code at the counter to pay.</p>':""}
+<div class="row" style="margin-bottom:12px"><input id="cc" placeholder="Coupon code (try CAFE10)" value="${esc(code)}" style="flex:1;min-width:0"><button onclick="coupon()">Apply</button></div>
+<p style="line-height:1.8">Items ${R(t.sub)}<br>Discount −${R(t.disc)}<br>GST 5% ${R(t.gst)}<br><b style="font-size:22px">Total ${R(t.total)}</b></p><button class="p big" style="width:100%" onclick="place()">Place Order · ${R(t.total)}</button>`:'<div style="text-align:center;padding:40px 0"><div style="font-size:56px">🛒</div><p>Your cart is empty.</p><button class="p big" onclick="cartOpen=false;drawer();toMenu()">See Menu</button></div>'}</div></div>`}
+function coupon(){const c=$("#cc").value.trim().toUpperCase();if(COUP[c]){code=c;toast("Coupon applied!")}else{code="";toast("Coupon not found")}drawer()}
+function place(){const l=lines();if(!l.length)return;if(!S.user)S.user="Guest";const o={id:"#"+S.seq++,type:ctype,table:ctype=="Dine-in"?table:"-",items:l.map(i=>({n:i.n,p:i.p,q:i.q})),...calc(l,code),code,pay,ts:Date.now()};S.orders.push(o);save();cart={};code="";cartOpen=false;view="orders";modal=o.id;render();window.scrollTo(0,0);toast("Order placed!")}
+function tk(){const o=S.orders.find(x=>x.id==modal);if(!o){$("#md").innerHTML="";return}$("#md").innerHTML=`<div class="bk ov" onclick="modal=null;tk()"><div class="tk" onclick="event.stopPropagation()"><div style="text-align:center"><b style="font-size:18px">☕ Brew &amp; Bite Café</b><div class="mu">Your Order Ticket</div></div><hr><div class="r"><b style="font-size:22px">${o.id}</b><b>${ST[stat(o)]}</b></div><div class="mu">${new Date(o.ts).toLocaleString()}<br>${o.type}${o.type=="Dine-in"?" · Table "+o.table:""} · ${o.pay}</div><hr>${o.items.map(i=>`<div class="r"><span>${esc(i.n)} × ${i.q}</span><span>${R(i.p*i.q)}</span></div>`).join("")}<hr><div class="r"><span>Items</span><span>${R(o.sub)}</span></div><div class="r"><span>Discount${o.code?" ("+o.code+")":""}</span><span>−${R(o.disc)}</span></div><div class="r"><span>GST 5%</span><span>${R(o.gst)}</span></div><div class="r"><b>Total</b><b style="font-size:20px">${R(o.total)}</b></div><p class="mu" style="text-align:center">Thank you! Show this ticket at the counter.</p><button class="p big" style="width:100%" onclick="modal=null;tk()">Done</button></div></div>`}
+function render(){nav();$("#app").innerHTML=view=="home"?home():orders();drawer();tk()}
+setInterval(()=>{if(view=="orders"&&!modal&&!cartOpen)$("#app").innerHTML=orders()},5000);
+render();
+</script></body></html>
